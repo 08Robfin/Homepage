@@ -67,7 +67,12 @@
   const tile=area.querySelector('.avatar');
   let pending=0,px,py;
   function shift(x,y){
-   if(tile)tile.style.rotate=(x*3)+'deg';
+   if(tile){
+    tile.style.rotate=(x*3)+'deg';
+    const snap=n=>Math.round(n*devicePixelRatio)/devicePixelRatio;
+    picture.style.translate=x||y?snap(-x*14)+'px '+snap(-y*10)+'px':'none';
+    return;
+   }
    picture.style.translate=(-x*(large?14:6)).toFixed(2)+'px '+(-y*(large?10:4)).toFixed(2)+'px';
   }
   function paint(){
