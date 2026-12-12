@@ -314,10 +314,10 @@ dialog[open]::backdrop{animation:dim .26s ease}
  .thought:before{left:12px;bottom:-19px;width:13px;height:13px}
  .thought:after{left:5px;bottom:-31px;width:8px;height:8px}
  .thought span{min-width:0;-webkit-line-clamp:2;text-overflow:ellipsis}
- .thought.wide{left:auto;right:0;bottom:calc(50% + 51px);width:max-content;max-width:76%;min-width:65%;font-size:15px;padding:10px 16px;border-radius:25px}
- .thought.wide:before{left:auto;right:calc(50cqw - 47px)}
- .thought.wide:after{left:auto;right:calc(50cqw - 34px)}
- .thought.expanded{max-width:100%;bottom:min(calc(50% + 51px),calc(100% - var(--full-height)))}
+ .thought.wide{left:auto;right:0;bottom:calc(50% + 61px);width:max-content;max-width:76%;min-width:65%;font-size:15px;padding:10px 16px;border-radius:25px}
+ .thought.wide:before{bottom:-29px;left:auto;right:calc(50cqw - 47px)}
+ .thought.wide:after{bottom:-41px;left:auto;right:calc(50cqw - 34px)}
+ .thought.expanded{max-width:100%;bottom:min(calc(50% + 61px),calc(100% - var(--full-height)))}
  .thought.expanded span{-webkit-line-clamp:unset}
  .presence-name{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
  .presence .status{background:#ffffff70;border-radius:30px;padding:5px 10px;color:#534965}
