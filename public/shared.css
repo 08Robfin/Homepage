@@ -314,7 +314,7 @@ dialog[open]::backdrop{animation:dim .26s ease}
  .thought:before{left:12px;bottom:-19px;width:13px;height:13px}
  .thought:after{left:5px;bottom:-31px;width:8px;height:8px}
  .thought span{min-width:0;-webkit-line-clamp:2;text-overflow:ellipsis}
- .thought.wide{left:auto;right:0;bottom:calc(50% + 61px);width:max-content;max-width:76%;min-width:65%;font-size:15px;padding:10px 16px;border-radius:25px}
+ .thought.wide{left:auto;right:0;bottom:calc(50% + 61px);width:max-content;max-width:76%;min-width:65%;min-height:52px;font-size:15px;padding:10px 16px;border-radius:28px}
  .thought.wide:before{bottom:-29px;left:auto;right:calc(50cqw - 47px)}
  .thought.wide:after{bottom:-41px;left:auto;right:calc(50cqw - 34px)}
  .thought.expanded{max-width:100%;bottom:min(calc(50% + 61px),calc(100% - var(--full-height)))}
