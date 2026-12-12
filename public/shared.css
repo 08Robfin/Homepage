@@ -303,11 +303,10 @@ dialog[open]::backdrop{animation:dim .26s ease}
 .thought:before,.thought:after{content:"";position:absolute;background:inherit;border-radius:50%;width:10px;height:10px;left:23px;bottom:-14px}
 .thought:after{width:6px;height:6px;left:14px;bottom:-23px}
 @media(min-width:651px){
- .presence-art{position:relative;display:grid;place-items:center;flex:1;transition:translate .32s cubic-bezier(.22,.7,.3,1)}
- .presence .avatar{margin:0;width:116px;height:116px;border-radius:33px;font-size:57px;animation:none;background:#b8a6e6;color:#30234e;box-shadow:0 7px 0 #9885c4}
+ .presence-art{position:relative;display:grid;place-items:center;flex:1}
+ .presence .avatar{margin:0;width:116px;height:116px;border-radius:33px;font-size:57px;animation:none;background:#f6f2ff;color:var(--ink);box-shadow:0 8px 0 #c4bada}
  .thinking .avatar-seat{transform:translate(-32%,12px)}
  .thought{position:absolute;bottom:calc(50% + 32px);left:calc(50% + 24px);justify-content:center;min-width:92px;max-width:calc(50% - 16px);padding:13px 16px;border-radius:32px;font-size:16px;font-weight:600;line-height:1.3;z-index:1}
- .thought i{position:absolute;inset:-15px 0 -7px;z-index:-1;background:radial-gradient(ellipse 27% 40% at 45% 41%,white 98%,transparent),radial-gradient(ellipse 21% 32% at 71% 44%,white 98%,transparent),radial-gradient(ellipse 24% 26% at 41% 73%,white 98%,transparent)}
  .thought:before{left:12px;bottom:-19px;width:13px;height:13px}
  .thought:after{left:5px;bottom:-31px;width:8px;height:8px}
  .long-thought .presence-art{display:flex;flex-direction:column;justify-content:center;gap:26px;padding-top:15px}
@@ -321,7 +320,6 @@ dialog[open]::backdrop{animation:dim .26s ease}
 }
 @media(max-width:650px){
  .presence-art{display:contents}
- .thought i{display:none}
  .avatar-seat{grid-column:1;grid-row:1/4}
  .presence{grid-template-columns:75px minmax(0,1fr)}
  .thought{grid-column:2;grid-row:3;justify-self:start;max-width:100%;font-size:13px}
@@ -331,6 +329,6 @@ dialog[open]::backdrop{animation:dim .26s ease}
 }
 @media(min-width:651px) and (prefers-reduced-motion:no-preference){
  .presence-art{animation:presence-float 5s ease-in-out infinite}
- .presence:hover .avatar{rotate:6deg}
- @keyframes presence-float{50%{transform:translateY(-6px)}}
+
+ @keyframes presence-float{50%{translate:0 -5px}}
 }

@@ -1,7 +1,7 @@
 // Measure the stationary card, never the moving artwork.
 (() => {
  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
- function animateShowcase(area, layer){
+ function animateArtwork(area, layer, presence=false){
   let frame=0, lastTime=0, x=0, y=0, targetX=0, targetY=0, pointer=null, bounds=null, hovering=false;
   function invalidateBounds(){bounds=null}
   new ResizeObserver(invalidateBounds).observe(area);
@@ -11,13 +11,13 @@
     bounds??=area.getBoundingClientRect();
     const relativeX=(pointer.x-bounds.left)/bounds.width-.5;
     const relativeY=(pointer.y-bounds.top)/bounds.height-.5;
-    targetX=-28*Math.max(-.5,Math.min(.5,relativeX));
-    targetY=-20*Math.max(-.5,Math.min(.5,relativeY));
+    targetX=-(presence?16:28)*Math.max(-.5,Math.min(.5,relativeX));
+    targetY=-(presence?12:20)*Math.max(-.5,Math.min(.5,relativeY));
     pointer=null;
    }
    const dt=lastTime?Math.min(time-lastTime,50):16;
    lastTime=time;
-   const fraction=1-Math.exp(-dt/62);
+   const fraction=1-Math.exp(-dt/(presence?105:62));
    x+=(targetX-x)*fraction;
    y+=(targetY-y)*fraction;
    const settled=Math.abs(x-targetX)+Math.abs(y-targetY)<.04;
@@ -53,21 +53,24 @@
   reduced.addEventListener('change',reset);
  }
  for(const area of document.querySelectorAll('.showcase,.project,.nav-card,.credential,.intro,.presence')){
+  if(area.matches('.presence')){
+   animateArtwork(area,area.querySelector('.presence-art'),true);
+   continue;
+  }
   if(area.matches('.showcase')){
    const layer=document.createElement('div');
    layer.className='drift';
    layer.append(...area.children);
    area.append(layer);
-   animateShowcase(area,layer);
+   animateArtwork(area,layer);
    continue;
   }
-  const picture=area.querySelector('.scene svg,.mini svg,aside,.art,.presence-art');
+  const picture=area.querySelector('.scene svg,.mini svg,aside,.art');
   if(!picture)continue;
   const large=area.matches('.intro');
-  const presence=picture.matches('.presence-art');
   let pending=0,px,py;
   function shift(x,y){
-   picture.style.translate=(-x*(large?14:presence?9:6)).toFixed(2)+'px '+(-y*(large?10:presence?7:4)).toFixed(2)+'px';
+   picture.style.translate=(-x*(large?14:6)).toFixed(2)+'px '+(-y*(large?10:4)).toFixed(2)+'px';
   }
   function paint(){
    pending=0;
