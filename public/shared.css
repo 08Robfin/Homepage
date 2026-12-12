@@ -280,7 +280,6 @@ dialog[open]::backdrop{animation:dim .26s ease}
 }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
  .avatar{rotate:0deg;transition:translate 240ms ease-out,rotate 550ms var(--ease)}
-
 }
 .rounded-arrow::before{
  content:"";display:inline-block;width:1em;height:1em;min-width:13px;min-height:13px;
@@ -302,7 +301,7 @@ dialog[open]::backdrop{animation:dim .26s ease}
 @media(prefers-reduced-motion:reduce){.presence .avatar{transition:none}}
 .thought{display:flex;align-items:center;gap:6px;background:white;color:var(--ink);padding:11px 16px;border-radius:21px;font-size:14px;line-height:1.4;position:relative;overflow-wrap:anywhere}
 .thought[hidden]{display:none}
-.thought span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.thought>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .thought img{flex:none;object-fit:contain}
 .thought:before,.thought:after{content:"";position:absolute;background:inherit;border-radius:50%;width:10px;height:10px;left:23px;bottom:-14px}
 .thought:after{width:6px;height:6px;left:14px;bottom:-23px}
@@ -313,13 +312,13 @@ dialog[open]::backdrop{animation:dim .26s ease}
  .thought{position:absolute;bottom:calc(50% + 32px);left:calc(50% + 24px);justify-content:center;min-width:92px;max-width:calc(50% - 16px);padding:13px 16px;border-radius:32px;font-size:16px;font-weight:600;line-height:1.3;z-index:1}
  .thought:before{left:12px;bottom:-19px;width:13px;height:13px}
  .thought:after{left:5px;bottom:-31px;width:8px;height:8px}
- .thought span{min-width:0;-webkit-line-clamp:2;text-overflow:ellipsis}
+ .thought>span{min-width:0;-webkit-line-clamp:2;text-overflow:ellipsis}
  .thought.wide{left:auto;right:0;bottom:calc(50% + 61px);width:max-content;max-width:76%;min-width:65%;min-height:52px;font-size:15px;padding:10px 16px;border-radius:28px}
  .thought.wide:before{bottom:-29px;left:auto;right:calc(50cqw - 47px)}
  .thought.wide:after{bottom:-41px;left:auto;right:calc(50cqw - 34px)}
  .thought.multiline{width:100%;max-width:100%;align-items:flex-start}
  .thought.expanded{bottom:min(calc(50% + 61px),calc(100% - var(--full-height)))}
- .thought.expanded span,.thought.resizing span{-webkit-line-clamp:unset;max-height:100%}
+ .thought.expanded>span,.thought.resizing>span{-webkit-line-clamp:unset;max-height:100%}
  .presence-name{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
  .presence .status{background:#ffffff70;border-radius:30px;padding:5px 10px;color:#534965}
 }
@@ -330,7 +329,7 @@ dialog[open]::backdrop{animation:dim .26s ease}
  .thought{grid-column:2;grid-row:3;justify-self:start;max-width:100%;font-size:13px}
  .thought:before{left:-12px;bottom:50%;width:7px;height:7px}
  .thought:after{left:-19px;bottom:65%;width:4px;height:4px}
- .thought span{-webkit-line-clamp:unset}
+ .thought>span{-webkit-line-clamp:unset}
 }
 @media(min-width:651px) and (prefers-reduced-motion:no-preference){
  .presence-art{transition:translate 240ms ease-out}
@@ -342,10 +341,9 @@ dialog[open]::backdrop{animation:dim .26s ease}
  .presence:not(.thinking):hover .avatar{transform:rotate(-4deg)}
 }
 
-.share-studio{width:292px;height:auto;transform:rotate(5deg)}
+.share-studio{width:246px;height:auto;transform:rotate(5deg)}
 @media(prefers-reduced-motion:no-preference){
  .vs-source{transition:transform .5s var(--ease)}
  .project:is(.expanded,:focus-visible) .vs-source{transform:translate(-16px,-18px)}
- .vs-live{animation:share-live 2s ease-in-out infinite}
- @keyframes share-live{50%{opacity:.45}}
+
 }
