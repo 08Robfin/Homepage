@@ -25,6 +25,7 @@
    bubble.querySelector('span').textContent=text;
    bubble.hidden=!(text||image);
    bubble.title=text;
+   card.classList.toggle('long-thought',text.length>10);
    icon.hidden=!image;
    if(image)icon.src=image;
    else icon.removeAttribute('src');

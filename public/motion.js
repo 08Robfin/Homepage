@@ -61,16 +61,13 @@
    animateShowcase(area,layer);
    continue;
   }
-  const picture=area.querySelector('.scene svg,.mini svg,aside,.art,.avatar');
+  const picture=area.querySelector('.scene svg,.mini svg,aside,.art,.presence-art');
   if(!picture)continue;
   const large=area.matches('.intro');
-  const thought=area.querySelector('.thought');
+  const presence=picture.matches('.presence-art');
   let pending=0,px,py;
   function shift(x,y){
-   const dx=(-x*(large?14:6)).toFixed(2);
-   const dy=(-y*(large?10:4)).toFixed(2);
-   picture.style.translate=dx+'px '+dy+'px';
-   if(thought&&!thought.hidden)thought.style.translate=(-x*10)+'px '+(-y*7)+'px';
+   picture.style.translate=(-x*(large?14:presence?9:6)).toFixed(2)+'px '+(-y*(large?10:presence?7:4)).toFixed(2)+'px';
   }
   function paint(){
    pending=0;
