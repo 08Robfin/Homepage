@@ -1,44 +1,39 @@
-name: Deploy to www.robfin.no
+name: Test and release homepage
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
-concurrency:
-  group: robfin-production
-  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
-  deploy:
+  test:
     runs-on: ubuntu-latest
+    timeout-minutes: 6
     steps:
-      - uses: actions/checkout@v4
-      - name: Validate content editor
-        run: |
-          python3 discord-live-status/cms/test_backend.py
-          node --check discord-live-status/server.js
-          node --check discord-live-status/index.js
-          node --check discord-live-status/cms/admin/app.js
-          node --check discord-live-status/cms/admin/sections-ui.js
-          node --check discord-live-status/cms/public-middleware.js
-      - name: Setup SSH agent
-        uses: webfactory/ssh-agent@v0.7.0
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ssh-private-key: ${{ secrets.SERVER_SSH_KEY }}
-      - name: Stage website code
+          persist-credentials: false
+      - run: npm ci --ignore-scripts
+      - run: npm test
+  release:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: homepage-release
+    steps:
+      - name: Advance the production branch only for the current main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          rsync -az --delete -e "ssh -o StrictHostKeyChecking=no" \
-            --exclude='node_modules/' --exclude='.env' --exclude='*.sqlite3*' --exclude='__pycache__/' \
-            discord-live-status/ robfin@www.robfin.no:/home/robfin/.local/share/robfin-deploy/
-      - name: Deploy website and editor without replacing content
-        run: |
-          ssh -o StrictHostKeyChecking=no robfin@www.robfin.no 'bash -s' <<'REMOTE'
-          bash /home/robfin/.local/share/robfin-deploy/cms/install.sh
-          REMOTE
-      - name: Deploy CaseBoard
-        run: |
-          rsync -avz -e "ssh -o StrictHostKeyChecking=no" \
-            --exclude='node_modules' --exclude='caseboard.db' \
-            caseboard/ robfin@www.robfin.no:/home/robfin/Homepage/caseboard/
-          ssh -o StrictHostKeyChecking=no robfin@www.robfin.no \
-            'cd /home/robfin/Homepage/caseboard && npm install --omit=dev && pm2 restart caseboard'
+          set -eu
+          repo="repos/$GITHUB_REPOSITORY"
+          test "$(gh api "$repo/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA" || exit 0
+          if gh api "$repo/git/ref/heads/production" >/dev/null 2>&1; then
+            gh api -X PATCH "$repo/git/refs/heads/production" -f sha="$GITHUB_SHA"
+          else
+            gh api -X POST "$repo/git/refs" -f ref=refs/heads/production -f sha="$GITHUB_SHA"
+          fi
