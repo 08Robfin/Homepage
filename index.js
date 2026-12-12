@@ -17,10 +17,17 @@ for(const page of ['hosting','setup','3dprint']){
 app.use(express.static(__dirname+'/public'));
 const server = createServer(app);
 const io = new Server(server);
-let status = 'unknown';
+let status = {state:'unknown'};
 io.on('connection', socket=>socket.emit('update',status));
-function publish(value){
-  status = value || 'unknown';
+function publish(value, presence){
+  const custom = presence?.activities.find(activity=>activity.type===4);
+  const emoji = custom?.emoji;
+  status = {
+    state:value || 'unknown',
+    message:custom?.state || '',
+    emoji:emoji?.id ? '' : emoji?.name || '',
+    image:emoji?.id ? emoji.imageURL({size:64}) : ''
+  };
   io.emit('update',status);
 }
 const {DISCORD_TOKEN,DISCORD_USER_ID:id} = process.env;
@@ -29,7 +36,7 @@ if(DISCORD_TOKEN && id){
   async function refresh(){
     for(const guild of bot.guilds.cache.values()){
       const member = await guild.members.fetch(id).catch(()=>null);
-      if(member) return publish(member.presence?.status || 'offline');
+      if(member) return publish(member.presence?.status || 'offline',member.presence);
     }
     publish('unknown');
   }
@@ -37,7 +44,7 @@ if(DISCORD_TOKEN && id){
   bot.on('shardResume',refresh);
   bot.on('shardDisconnect',()=>publish('unknown'));
   bot.on('presenceUpdate',(_,presence)=>{
-    if(presence.userId===id) publish(presence.status);
+    if(presence.userId===id) publish(presence.status,presence);
   });
   bot.login(DISCORD_TOKEN).catch(()=>console.error('Discord unavailable'));
 }

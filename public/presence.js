@@ -14,6 +14,22 @@
  }
  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  render();
- if(window.io) io().on('update',s=>{value=Object.hasOwn(labels,s)?s:'unknown';render()})
-   .on('disconnect',()=>{value='unknown';render()});
+ const card=row.closest('.presence');
+ const bubble=card.querySelector('.thought');
+ const icon=bubble.querySelector('img');
+ function update(data){
+   const state=typeof data==='string'?data:data.state;
+   value=Object.hasOwn(labels,state)?state:'unknown';
+   const text=[data.emoji,data.message].filter(Boolean).join(' ').trim();
+   const image=data.image?.startsWith('https://cdn.discordapp.com/emojis/')?data.image:'';
+   bubble.querySelector('span').textContent=text;
+   bubble.hidden=!(text||image);
+   bubble.title=text;
+   icon.hidden=!image;
+   if(image)icon.src=image;
+   else icon.removeAttribute('src');
+   card.classList.toggle('thinking',!bubble.hidden);
+   render();
+ }
+ if(window.io) io().on('update',update).on('disconnect',()=>update({}));
 })();

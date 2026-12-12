@@ -64,11 +64,13 @@
   const picture=area.querySelector('.scene svg,.mini svg,aside,.art,.avatar');
   if(!picture)continue;
   const large=area.matches('.intro');
+  const thought=area.querySelector('.thought');
   let pending=0,px,py;
   function shift(x,y){
    const dx=(-x*(large?14:6)).toFixed(2);
    const dy=(-y*(large?10:4)).toFixed(2);
    picture.style.translate=dx+'px '+dy+'px';
+   if(thought&&!thought.hidden)thought.style.translate=(-x*10)+'px '+(-y*7)+'px';
   }
   function paint(){
    pending=0;

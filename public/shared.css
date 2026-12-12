@@ -293,3 +293,33 @@ dialog[open]::backdrop{animation:dim .26s ease}
 .project.expanded .circle.rounded-arrow{transform:none}
 .project .circle.rounded-arrow::before,.service>.rounded-arrow::before,.nav-card .arrow::before{transition:transform .28s var(--ease)}
 .project.expanded .circle.rounded-arrow::before,.service.chosen>.rounded-arrow::before,.nav-card:hover .arrow::before{transform:rotate(45deg)}
+
+/* Discord custom status */
+.presence{position:relative}
+.avatar-seat{margin-block:auto;transition:transform .55s var(--ease)}
+.thought{display:flex;align-items:center;gap:6px;background:#faf8ff;color:var(--ink);padding:11px 16px;border-radius:21px;font-size:14px;line-height:1.4;position:relative;overflow-wrap:anywhere}
+.thought[hidden]{display:none}
+.thought span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.thought img{flex:none;object-fit:contain}
+.thought:before,.thought:after{content:"";position:absolute;background:inherit;border-radius:50%;width:10px;height:10px;left:23px;bottom:-14px}
+.thought:after{width:6px;height:6px;left:14px;bottom:-23px}
+@media(min-width:651px){
+ .presence{justify-content:flex-start}
+ .presence .avatar{margin:0 auto}
+ .thought{position:absolute;top:18%;right:9%;max-width:76%;z-index:1}
+ .thinking .avatar-seat{transform:translate(-14%,34px) scale(.88)}
+ .presence-name{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+ .presence .status{background:#ffffff70;border-radius:30px;padding:5px 10px;color:#534965}
+}
+@media(max-width:650px){
+ .avatar-seat{grid-column:1;grid-row:1/4}
+ .presence{grid-template-columns:75px minmax(0,1fr)}
+ .thought{grid-column:2;grid-row:3;justify-self:start;max-width:100%;font-size:13px}
+ .thought:before{left:-12px;bottom:50%;width:7px;height:7px}
+ .thought:after{left:-19px;bottom:65%;width:4px;height:4px}
+ .thought span{-webkit-line-clamp:unset}
+}
+@media(prefers-reduced-motion:no-preference){
+ .thought{transition:translate .26s ease-out;animation:thought-float 5s ease-in-out infinite}
+ @keyframes thought-float{0%,100%{transform:translateY(2px)}50%{transform:translateY(-3px)}}
+}
