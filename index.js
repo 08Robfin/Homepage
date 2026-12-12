@@ -11,8 +11,12 @@ app.use((req,res,next)=>{
   res.set('Referrer-Policy','strict-origin-when-cross-origin');
   next();
 });
-for(const page of ['hosting','setup','3dprint']){
-  app.get(['/'+page,'/'+page+'/index.html'],(_,res)=>res.redirect('/'+page+'.html'));
+for(const page of ['index','hosting','setup','3dprint']){
+  const url=page==='index'?'/':'/'+page;
+  app.get([url,'/'+page+'.html','/'+page+'/index.html'],(req,res)=>{
+    if(req.path!==url)return res.redirect(301,url+req.originalUrl.slice(req.path.length));
+    res.sendFile(__dirname+'/public/'+page+'.html');
+  });
 }
 app.use(express.static(__dirname+'/public'));
 const server = createServer(app);

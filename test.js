@@ -20,6 +20,13 @@ const child=spawn(process.execPath,['index.js'],{env:{PATH:process.env.PATH,DISC
      for(const m of html.matchAll(/<script[^>]*>([^]*?)<\/script>/g))new Function(m[1]);
    }
  }
+ for(const page of ['hosting','setup','3dprint']){
+   const url='http://127.0.0.1:3000/'+page;
+   assert.equal((await fetch(url,{redirect:'manual'})).status,200);
+   for(const suffix of ['.html','/','/index.html']){
+     assert.equal((await fetch(url+suffix+'?test=1')).url,url+'?test=1');
+   }
+ }
  for(const path of ['/.env','/package.json','/cms/admin','/index.js']){
    assert.equal((await fetch('http://127.0.0.1:3000'+path)).status,404);
  }

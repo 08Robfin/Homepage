@@ -72,7 +72,7 @@ function render(){
  choose.setAttribute('aria-label',['Language','Språk','Språk'][lang]);
  [...options.children].forEach((b,j)=>b.setAttribute('aria-pressed',lang===j));
  moveLanguageHighlight();
- nav.innerHTML=['home',...pages].map(k=>`<a href="${k==='home'?'index':k}.html" ${k===page?'aria-current="page"':''}>${t(k)}</a>`).join('');
+ nav.innerHTML=['home',...pages].map(k=>`<a href="/${k==='home'?'':k}" ${k===page?'aria-current="page"':''}>${t(k)}</a>`).join('');
  const dest=['#ram',email(t('quote')),'#specs'][i];
  const contact=page==='setup'?'':`<section class="reach"><div><h2>${t('contact')}</h2><p>${t(page==='hosting'?'support':'idea')}</p></div><div>${link(email(t(page)),details.email,'primary')}${link(details.discord,'Discord','textlink')}</div></section>`;
  const body=[hosting,printing,setup][i]();
@@ -80,7 +80,7 @@ function render(){
  <div class="lead-actions"><a class="primary" href="${dest}">${[t('price'),t('quote'),t('specs')][i].replace(/\.$/,'')} <span class="rounded-arrow${i===1?'':' is-down'}" aria-hidden="true"></span></a>
  ${i===1?`<small class="availability">${t('norwayOnly')}</small>`:''}</div></div>
  <div class="showcase" style="background:var(--${['blue','peach','green'][i]})" aria-hidden="true">${artwork[i].replace('<svg','<svg class="current"')}</div></section>
- ${body}${contact}<div class="more"><h3>${t('next')}</h3>${pages.filter(k=>k!==page).map(k=>link(k+'.html',t(k),'textlink')).join('')}</div>`;
+ ${body}${contact}<div class="more"><h3>${t('next')}</h3>${pages.filter(k=>k!==page).map(k=>link('/'+k,t(k),'textlink')).join('')}</div>`;
  const old=main.querySelector('.showcase');
  const expanded=[...main.querySelectorAll('details')].map(d=>d.open);
  main.innerHTML=html;
