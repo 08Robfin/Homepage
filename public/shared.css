@@ -295,7 +295,11 @@ dialog[open]::backdrop{animation:dim .26s ease}
 
 /* Discord custom status */
 .presence{position:relative}
-.avatar-seat{margin-block:auto;transition:transform .55s var(--ease)}
+.avatar-seat{margin-block:auto}
+.presence .avatar{animation:none;transform:rotate(7deg);transition:transform .58s cubic-bezier(.22,.82,.25,1)}
+.presence.thinking .avatar{transform:rotate(-8deg)}
+.thought{transform-origin:18% 100%}
+@media(prefers-reduced-motion:reduce){.presence .avatar{transition:none}}
 .thought{display:flex;align-items:center;gap:6px;background:white;color:var(--ink);padding:11px 16px;border-radius:21px;font-size:14px;line-height:1.4;position:relative;overflow-wrap:anywhere}
 .thought[hidden]{display:none}
 .thought span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}

@@ -17,20 +17,57 @@
  const card=row.closest('.presence');
  const bubble=card.querySelector('.thought');
  const icon=bubble.querySelector('img');
+ const seat=card.querySelector('.avatar-seat');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let last='',motion,slide;
+ function position(show,long){
+   const from=seat.getBoundingClientRect();
+   slide?.cancel();
+   bubble.hidden=!show;
+   card.classList.toggle('thinking',show);
+   card.classList.toggle('long-thought',long);
+   if(reduced.matches)return;
+   const to=seat.getBoundingClientRect();
+   const dx=from.left-to.left+(from.width-to.width)/2;
+   const dy=from.top-to.top+(from.height-to.height)/2;
+   slide=seat.animate([{translate:dx+'px '+dy+'px',scale:String(from.width/to.width)},
+     {translate:'0px 0px',scale:'1'}],{duration:560,easing:'cubic-bezier(.22,.82,.25,1)'});
+ }
  function update(data){
    const state=typeof data==='string'?data:data.state;
    value=Object.hasOwn(labels,state)?state:'unknown';
    const text=[data.emoji,data.message].filter(Boolean).join(' ').trim();
    const image=data.image?.startsWith('https://cdn.discordapp.com/emojis/')?data.image:'';
+   render();
+   const next=text+image;
+   if(next===last)return;
+   last=next;
+   motion?.cancel();
+   if(!next){
+     const clear=()=>{
+       if(last)return;
+       position(false,false);
+       bubble.querySelector('span').textContent='';
+       bubble.title='';
+       icon.removeAttribute('src');
+     };
+     if(reduced.matches)return clear();
+     motion=bubble.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(10px) scale(.68)'}],
+       {duration:190,easing:'ease-in'});
+     motion.onfinish=clear;
+     return;
+   }
    bubble.querySelector('span').textContent=text;
-   bubble.hidden=!(text||image);
    bubble.title=text;
-   card.classList.toggle('long-thought',text.length>10);
    icon.hidden=!image;
    if(image)icon.src=image;
    else icon.removeAttribute('src');
-   card.classList.toggle('thinking',!bubble.hidden);
-   render();
+   position(true,text.length>10);
+   if(!reduced.matches)motion=bubble.animate([
+     {opacity:0,transform:'translateY(12px) scale(.55)'},
+     {opacity:1,transform:'translateY(-2px) scale(1.035)',offset:.7},
+     {opacity:1,transform:'none'}
+   ],{duration:460,delay:65,fill:'backwards',easing:'cubic-bezier(.2,.7,.3,1)'});
  }
  if(window.io) io().on('update',update).on('disconnect',()=>update({}));
 })();

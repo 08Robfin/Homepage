@@ -2,6 +2,7 @@
 (() => {
  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
  function animateArtwork(area, layer, presence=false){
+  const tile=presence && layer.querySelector('.avatar');
   let frame=0, lastTime=0, x=0, y=0, targetX=0, targetY=0, pointer=null, bounds=null, hovering=false;
   function invalidateBounds(){bounds=null}
   new ResizeObserver(invalidateBounds).observe(area);
@@ -23,6 +24,7 @@
    const settled=Math.abs(x-targetX)+Math.abs(y-targetY)<.04;
    if(settled){x=targetX;y=targetY}
    layer.style.transform='translate3d('+x+'px,'+y+'px,0)';
+   if(tile)tile.style.rotate=(-x*.72)+'deg';
    frame=settled?0:requestAnimationFrame(paint);
    if(settled)lastTime=0;
   }
@@ -46,6 +48,7 @@
     cancelAnimationFrame(frame);
     frame=lastTime=x=y=0;
     layer.style.removeProperty('transform');
+    if(tile)tile.style.removeProperty('rotate');
    }else wake();
   }
   area.addEventListener('pointerleave',reset);
