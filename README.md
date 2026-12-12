@@ -15,8 +15,8 @@ The timeline covers my education, IT work and community roles. You can filter it
 
 ## Explore
 
-- [Game hosting](https://www.robfin.no/hosting on my own hardware in Norway.
-- [3D printing](https://www.robfin.no/3dprint for people in Norway. Send me a model or a sketch for a quote.
-- [My setup](https://www.robfin.no/setup shows the hardware behind my desk and servers.
+- [Game hosting](https://www.robfin.no/hosting) on my own hardware in Norway.
+- [3D printing](https://www.robfin.no/3dprint) for people in Norway. Send me a model or a sketch for a quote.
+- [My setup](https://www.robfin.no/setup) shows the hardware behind my desk and servers.
 
 The site is available in English, Norwegian and Swedish. You can check my Discord status on the homepage or email [kontakt@robfin.no](mailto:kontakt@robfin.no).
