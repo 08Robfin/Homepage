@@ -307,17 +307,18 @@ dialog[open]::backdrop{animation:dim .26s ease}
 .thought:before,.thought:after{content:"";position:absolute;background:inherit;border-radius:50%;width:10px;height:10px;left:23px;bottom:-14px}
 .thought:after{width:6px;height:6px;left:14px;bottom:-23px}
 @media(min-width:651px){
- .presence-art{position:relative;display:grid;place-items:center;flex:1}
+ .presence-art{position:relative;display:grid;place-items:center;flex:1;container-type:inline-size}
  .presence .avatar{margin:0;width:116px;height:116px;border-radius:33px;font-size:57px;animation:none;background:#f6f2ff;color:var(--ink);box-shadow:0 8px 0 #c4bada}
  .thinking .avatar-seat{transform:translate(-32%,12px)}
  .thought{position:absolute;bottom:calc(50% + 32px);left:calc(50% + 24px);justify-content:center;min-width:92px;max-width:calc(50% - 16px);padding:13px 16px;border-radius:32px;font-size:16px;font-weight:600;line-height:1.3;z-index:1}
  .thought:before{left:12px;bottom:-19px;width:13px;height:13px}
  .thought:after{left:5px;bottom:-31px;width:8px;height:8px}
- .thought span{display:block;min-width:0;white-space:nowrap;text-overflow:ellipsis}
- .thought.expanded{left:auto;right:0;bottom:auto;top:4px;max-width:100%;width:max-content;font-size:14px;padding:12px 16px;border-radius:24px}
- .thought.expanded span{white-space:normal}
- .thought.expanded:before{left:62%}
- .thought.expanded:after{left:58%}
+ .thought span{min-width:0;-webkit-line-clamp:2;text-overflow:ellipsis}
+ .thought.wide{left:auto;right:0;bottom:calc(50% + 51px);width:max-content;max-width:76%;min-width:65%;font-size:15px;padding:10px 16px;border-radius:25px}
+ .thought.wide:before{left:auto;right:calc(50cqw - 47px)}
+ .thought.wide:after{left:auto;right:calc(50cqw - 34px)}
+ .thought.expanded{max-width:100%;bottom:min(calc(50% + 51px),calc(100% - var(--full-height)))}
+ .thought.expanded span{-webkit-line-clamp:unset}
  .presence-name{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
  .presence .status{background:#ffffff70;border-radius:30px;padding:5px 10px;color:#534965}
 }
@@ -334,4 +335,8 @@ dialog[open]::backdrop{animation:dim .26s ease}
  .presence-art{transition:translate 240ms ease-out;animation:presence-float 5s ease-in-out infinite}
 
  @keyframes presence-float{50%{transform:translateY(-5px)}}
+}
+
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .presence:not(.thinking):hover .avatar{transform:rotate(-4deg)}
 }

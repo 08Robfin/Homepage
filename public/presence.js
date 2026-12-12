@@ -43,9 +43,14 @@
  function fit(before){
    if(!desktop.matches || bubble.hidden)return;
    resize?.cancel();
-   bubble.classList.remove('expanded');
+   bubble.classList.remove('expanded','wide');
    const open=touch.matches || card.matches(':hover,:focus-visible');
-   if(open && label.scrollWidth>label.clientWidth)bubble.classList.add('expanded');
+   const line=parseFloat(getComputedStyle(label).lineHeight);
+   if(label.scrollHeight>line+1)bubble.classList.add('wide');
+   if(open && label.scrollHeight>label.clientHeight+1){
+     bubble.classList.add('expanded');
+     bubble.style.setProperty('--full-height',bubble.offsetHeight+'px');
+   }
    const after=box();
    if(!before || reduced.matches || Object.keys(after).every(k=>before[k]===after[k]))return;
    resize=bubble.animate([before,after].map(frame=>({...frame,maxWidth:'none',right:'auto',bottom:'auto'})),
@@ -71,7 +76,7 @@
      const clear=()=>{
        if(last)return;
        position(false);
-       bubble.classList.remove('expanded');
+       bubble.classList.remove('expanded','wide');
        bubble.querySelector('span').textContent='';
        bubble.title='';
        icon.removeAttribute('src');
