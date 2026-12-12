@@ -37,6 +37,20 @@ for(const page of ['index','hosting','setup','3dprint']){
     res.sendFile(__dirname+'/public/'+page+'.html');
   });
 }
+// The private notification service verifies the original signed bytes.
+app.post('/hooks/resend-contact',express.raw({type:'*/*',limit:'256kb'}),async(req,res)=>{
+  const headers={'content-type':'application/json'};
+  for(const name of ['svix-id','svix-timestamp','svix-signature']){
+    if(!req.get(name))return res.sendStatus(400);
+    headers[name]=req.get(name);
+  }
+  try{
+    const response=await fetch('http://kontakt-notify:8080/',{
+      method:'POST',body:req.body,headers,redirect:'error',signal:AbortSignal.timeout(4500)
+    });
+    res.sendStatus(response.status);
+  }catch{res.sendStatus(503)}
+});
 app.use(express.static(__dirname+'/public'));
 const server = createServer(app);
 const io = new Server(server);
