@@ -20,31 +20,52 @@ const io = new Server(server);
 let status = {state:'unknown'};
 io.on('connection', socket=>socket.emit('update',status));
 function publish(value, presence){
-  const custom = presence?.activities.find(activity=>activity.type===4);
+  const custom = presence?.activities?.find(activity=>activity.type===4);
   const emoji = custom?.emoji;
   status = {
     state:value || 'unknown',
     message:custom?.state || '',
     emoji:emoji?.id ? '' : emoji?.name || '',
-    image:emoji?.id ? emoji.imageURL({size:64}) : ''
+    image:emoji?.id ? 'https://cdn.discordapp.com/emojis/'+emoji.id+(emoji.animated?'.gif':'.png')+'?size=64' : ''
   };
   io.emit('update',status);
 }
 const {DISCORD_TOKEN,DISCORD_USER_ID:id} = process.env;
 if(DISCORD_TOKEN && id){
   const bot = new Client({intents:[Intents.Guilds,Intents.GuildPresences,Intents.GuildMembers]});
+  let guildId,nonce;
   async function refresh(){
     for(const guild of bot.guilds.cache.values()){
       const member = await guild.members.fetch(id).catch(()=>null);
-      if(member) return publish(member.presence?.status || 'offline',member.presence);
+      if(member){
+        guildId=guild.id;
+        publish(member.presence?.status || 'offline',member.presence);
+        return checkPresence();
+      }
     }
     publish('unknown');
   }
   bot.on('ready',refresh);
   bot.on('shardResume',refresh);
   bot.on('shardDisconnect',()=>publish('unknown'));
-  bot.on('presenceUpdate',(_,presence)=>{
-    if(presence.userId===id) publish(presence.status,presence);
+  function checkPresence(){
+    const guild=bot.guilds.cache.get(guildId);
+    if(!guild || !bot.isReady())return;
+    nonce='homepage-'+Date.now();
+    guild.members.fetch({user:[id],withPresences:true,nonce,time:15000}).catch(()=>{});
+  }
+  setInterval(checkPresence,90000).unref();
+  bot.on('raw',({t,d})=>{
+    if(t==='PRESENCE_UPDATE' && d.user.id===id && Array.isArray(d.activities)){
+      nonce=null;
+      publish(d.status,d);
+    }
+    if(t==='GUILD_MEMBERS_CHUNK' && nonce && d.nonce===nonce && d.guild_id===guildId){
+      nonce=null;
+      const current=d.presences?.find(p=>p.user.id===id);
+      if(current)publish(current.status,current);
+      else if(d.members.some(m=>m.user.id===id))publish('offline');
+    }
   });
   bot.login(DISCORD_TOKEN).catch(()=>console.error('Discord unavailable'));
 }
