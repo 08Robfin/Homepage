@@ -1,6 +1,16 @@
 const {spawn}=require('node:child_process');
 const fs=require('node:fs');
 const assert=require('node:assert/strict');
+const filter=require('./index.js')();
+const old={state:'test',timestamps:{end:200}};
+const newer={state:'new',timestamps:{end:300}};
+assert.equal(filter(old,1),old);
+assert.equal(filter(newer,2),newer);
+assert.equal(filter(old,3),undefined);
+assert.equal(filter(undefined,4),undefined);
+const reused={state:'test',timestamps:{end:400}};
+assert.equal(filter(reused,5),reused);
+assert.equal(filter(reused,400),undefined);
 const child=spawn(process.execPath,['index.js'],{env:{PATH:process.env.PATH,DISCORD_TOKEN:''},stdio:'inherit'});
 (async()=>{
  for(let i=0;i<60;i++){

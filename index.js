@@ -1,3 +1,22 @@
+// Discord can briefly revert to a previous timed status when a newer one clears.
+// Match the original expiry too, so reusing the same text is allowed.
+function statusFilter(){
+  const seen=new Map();
+  let latest;
+  return (activity,now=Date.now())=>{
+    const end=Number(activity?.timestamps?.end);
+    if(!end)return activity;
+    if(end<=now)return undefined;
+    const key=JSON.stringify([end,activity.state,activity.emoji?.id,activity.emoji?.name]);
+    if(key!==latest && seen.has(key))return undefined;
+    latest=key;
+    seen.set(key,end);
+    for(const [k,expires] of seen)if(expires<=now || seen.size>24)seen.delete(k);
+    return activity;
+  };
+}
+module.exports=statusFilter;
+if(require.main!==module)return;
 const express = require('express');
 const {createServer} = require('node:http');
 const {Server} = require('socket.io');
@@ -23,8 +42,15 @@ const server = createServer(app);
 const io = new Server(server);
 let status = {state:'unknown'};
 io.on('connection', socket=>socket.emit('update',status));
+const filter=statusFilter();
+let expiration;
 function publish(value, presence){
-  const custom = presence?.activities?.find(activity=>activity.type===4);
+  const custom = filter(presence?.activities?.find(activity=>activity.type===4));
+  clearTimeout(expiration);
+  const remaining=Number(custom?.timestamps?.end)-Date.now();
+  if(remaining>0 && remaining<=2147483647){
+    expiration=setTimeout(()=>publish(status.state),remaining);
+  }
   const emoji = custom?.emoji;
   status = {
     state:value || 'unknown',
