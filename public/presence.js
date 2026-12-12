@@ -43,18 +43,23 @@
  function fit(before){
    if(!desktop.matches || bubble.hidden)return;
    resize?.cancel();
-   bubble.classList.remove('expanded','wide');
+   bubble.classList.remove('resizing');
+   bubble.classList.remove('expanded','wide','multiline');
    const open=touch.matches || card.matches(':hover,:focus-visible');
    const line=parseFloat(getComputedStyle(label).lineHeight);
    if(label.scrollHeight>line+1)bubble.classList.add('wide');
+   if(label.scrollHeight>label.clientHeight+1)bubble.classList.add('multiline');
    if(open && label.scrollHeight>label.clientHeight+1){
      bubble.classList.add('expanded');
      bubble.style.setProperty('--full-height',bubble.offsetHeight+'px');
    }
    const after=box();
    if(!before || reduced.matches || Object.keys(after).every(k=>before[k]===after[k]))return;
-   resize=bubble.animate([before,after].map(frame=>({...frame,maxWidth:'none',right:'auto',bottom:'auto'})),
-     {duration:320,easing:'cubic-bezier(.22,.75,.25,1)'});
+   // Keep the final text column intact. Only reveal more rows as the shell grows.
+   const frames=[before,after].map(frame=>({top:frame.top,height:frame.height,bottom:'auto'}));
+   if(bubble.classList.contains('multiline'))bubble.classList.add('resizing');
+   resize=bubble.animate(frames,{duration:320,easing:'cubic-bezier(.22,.75,.25,1)'});
+   resize.onfinish=()=>bubble.classList.remove('resizing');
  }
  for(const event of ['pointerenter','pointerleave','focus','blur']){
    card.addEventListener(event,()=>requestAnimationFrame(()=>fit(box())));
@@ -76,7 +81,8 @@
      const clear=()=>{
        if(last)return;
        position(false);
-       bubble.classList.remove('expanded','wide');
+       resize?.cancel();
+       bubble.classList.remove('expanded','wide','multiline','resizing');
        bubble.querySelector('span').textContent='';
        bubble.title='';
        icon.removeAttribute('src');

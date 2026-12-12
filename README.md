@@ -7,7 +7,7 @@ I work in IT at the University of Agder, run servers at home and organize with A
 
 ## Projects
 
-Most of my projects started with something I wanted to do a little more easily. [ChatMix Overlay](https://github.com/08Robfin/ChatMixOverlay) shows the balance between game and chat audio. [BussNaar](https://github.com/08Robfin/BussNaar) tells me when to leave for the bus. [Penge](https://github.com/08Robfin/penge) helps me plan each paycheck. The fourth project is this site.
+Most of my projects started with something I wanted to do a little more easily. [ChatMix Overlay](https://github.com/08Robfin/ChatMixOverlay) shows the balance between game and chat audio. [BussNaar](https://github.com/08Robfin/BussNaar) tells me when to leave for the bus. [Penge](https://github.com/08Robfin/penge) helps me plan each paycheck. [Virtual Share](https://github.com/08Robfin/VirtualShare) lets me combine windows and camera feeds into one screen to share on Discord.
 
 ## Experience
 
