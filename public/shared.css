@@ -154,6 +154,17 @@ dialog[open]::backdrop{animation:dim .26s ease}
 .current .rack{animation:rackFloat 3s ease-in-out infinite alternate}
 .current .nozzle{animation:printing 2.4s ease-in-out infinite alternate}
 .current .pulse{animation:led 2s infinite}
+@media(prefers-reduced-motion:no-preference){
+ .bench .showcase .current .banknote{
+  transform-box:fill-box;
+  transform-origin:50% 75%;
+  animation:banknote-float 5.4s cubic-bezier(.42,0,.42,1) infinite;
+ }
+ @keyframes banknote-float{
+  0%,100%{transform:translate(0,0) rotate(0deg)}
+  48%{transform:translate(1px,-9px) rotate(4deg)}
+ }
+}
 @keyframes rackFloat{to{transform:translateY(-12px)}}
 @keyframes printing{from{transform:translateX(-48px)}to{transform:translateX(48px)}}
 @media(max-width:760px){
