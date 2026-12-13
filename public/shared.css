@@ -351,3 +351,21 @@ dialog[open]::backdrop{animation:dim .26s ease}
  .project:is(.expanded,:focus-visible) .vs-source{transform:translate(-16px,-18px)}
 
 }
+
+/* Project illustrations */
+.chatmix-preview,.bus-preview{width:clamp(230px,26vw,280px);height:auto;overflow:visible;pointer-events:none}
+.chatmix-preview{transform:rotate(-6deg)}
+.bus-preview{transform:rotate(6deg)}
+.mix-thumb,.mix-level,.moving-bus{transition:transform .48s var(--ease)}
+.mix-level{transform-origin:23px 102px}
+.moving-bus{transform-origin:202px 107px}
+.stop-dot{opacity:0;transition:opacity .22s ease}
+.project:is(.expanded,:focus-visible) .mix-thumb{transform:translateX(-44px)}
+.project:is(.expanded,:focus-visible) .mix-level{transform:scaleX(.664)}
+.project:is(.expanded,:focus-visible) .moving-bus{transform:translate(106px,-123px) rotate(10deg) scale(1.14)}
+.project:is(.expanded,:focus-visible) .stop-dot{opacity:1}
+@media(max-width:650px),(hover:none){
+ .project .bus-preview{translate:-12% 10%;scale:.69;transform:rotate(-5deg)}
+ .project .moving-bus{transform:translate(76px,-111px) rotate(10deg) scale(1.12)}
+ .stop-dot{opacity:1}
+}
