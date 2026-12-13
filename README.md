@@ -1,22 +1,37 @@
-<p align="center"><img src="public/robfin.svg" width="96" alt=""></p>
-<h1 align="center">robfin.</h1>
-<p align="center">Robin Finnestad’s personal homepage and portfolio</p>
-<p align="center"><a href="https://www.robfin.no/">Visit robfin.no</a> · <a href="https://www.robfin.no/#projects">Projects</a> · <a href="https://www.robfin.no/#experience">Experience</a></p>
+# [robfin.no](https://www.robfin.no/)
 
-I work in IT at the University of Agder, run servers at home and organize with Agder Socialist Youth. This is where I bring those parts of my life together.
+I’m Robin Finnestad. I work in IT at the University of Agder and run servers at home. This repository contains the code for my personal site.
 
-## Projects
+[Browse my projects](https://www.robfin.no/#projects) · [See the hardware I use](https://www.robfin.no/setup) · [Get in touch](mailto:kontakt@robfin.no)
 
-Most of my projects started with something I wanted to do a little more easily. [ChatMix Overlay](https://github.com/08Robfin/ChatMixOverlay) shows the balance between game and chat audio. [BussNaar](https://github.com/08Robfin/BussNaar) tells me when to leave for the bus. [Penge](https://github.com/08Robfin/penge) helps me plan each paycheck. [Virtual Share](https://github.com/08Robfin/VirtualShare) lets me combine windows and camera feeds into one screen to share on Discord.
+## How the site works
 
-## Experience
+Each page is an HTML file. Express serves the files in [public/](public/) and redirects old links like `/setup.html` to `/setup`. There’s no frontend build step.
 
-The timeline covers my education, IT work and community roles. You can filter it by interest or browse my certifications separately.
+The Discord status on the homepage is live. When you open the page, [index.js](index.js) sends the last known status over Socket.IO. [presence.js](public/presence.js) then listens for changes. If I set a custom status for an hour, the server clears it when the hour is up, even if Discord never sends another update.
 
-## Explore
+## Run it locally
 
-- [Game hosting](https://www.robfin.no/hosting) on my own hardware in Norway.
-- [3D printing](https://www.robfin.no/3dprint) for people in Norway. Send me a model or a sketch for a quote.
-- [My setup](https://www.robfin.no/setup) shows the hardware behind my desk and servers.
+With Node.js and npm installed, run these commands from the repository root.
 
-The site is available in English, Norwegian and Swedish. You can check my Discord status on the homepage or email [kontakt@robfin.no](mailto:kontakt@robfin.no).
+```sh
+npm install
+npm start
+```
+
+Open [localhost:3000](http://localhost:3000). You can work on all four pages without a Discord bot. The server reports the status as `unknown` until you configure one.
+
+| Live page | Source |
+| --- | --- |
+| [Projects and experience](https://www.robfin.no/) | [public/index.html](public/index.html) |
+| [Game hosting](https://www.robfin.no/hosting) | [public/hosting.html](public/hosting.html) |
+| [3D printing](https://www.robfin.no/3dprint) | [public/3dprint.html](public/3dprint.html) |
+| [Desk and server hardware](https://www.robfin.no/setup) | [public/setup.html](public/setup.html) |
+
+For changes across pages, start with [shared.css](public/shared.css) and [ui.js](public/ui.js). Run `npm test` to run the repository’s tests.
+
+### Optional integrations
+
+To show your own Discord status, enable the **Presence** and **Server Members** intents for your bot and add it to a server you’re in. Set `DISCORD_TOKEN` and `DISCORD_USER_ID` in a private `.env` file at the repository root, then restart the server. Anyone who can access the site can see your status and custom message.
+
+The contact webhook forwards signed Resend events to a private notification service. That service runs separately and isn’t included here.
