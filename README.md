@@ -1,37 +1,24 @@
-# [robfin.no](https://www.robfin.no/)
+<p align="center">
+  <a href="https://www.robfin.no/"><img src="public/robfin.svg" width="96" alt="robfin."></a>
+</p>
+<h1 align="center">robfin.</h1>
+<p align="center"><strong><a href="https://www.robfin.no/">Visit my homepage</a></strong> · <a href="https://www.robfin.no/#services">Services</a> · <a href="https://www.robfin.no/#contact">Contact me</a></p>
 
-I’m Robin Finnestad. I work in IT at the University of Agder and run servers at home. This repository contains the code for my personal site.
+Hi, I’m Robin Finnestad. [robfin.no](https://www.robfin.no/) is my personal homepage. It’s where you can get to know me, see what I’m working on and get in touch.
 
-[Browse my projects](https://www.robfin.no/#projects) · [See the hardware I use](https://www.robfin.no/setup) · [Get in touch](mailto:kontakt@robfin.no)
+I work in IT at the University of Agder, run servers at home and lead Agder Socialist Youth. You can read about [my work, education and community involvement](https://www.robfin.no/#experience) or take a look at [my desk and server setup](https://www.robfin.no/setup).
 
-## How the site works
+Among [my projects](https://www.robfin.no/#projects) you’ll find BussNaar, which tells me when to leave for the bus, and [Penge](https://penge.robfin.no/), a budgeting app I built to see how much I can spend before payday.
 
-Each page is an HTML file. Express serves the files in [public/](public/) and redirects old links like `/setup.html` to `/setup`. There’s no frontend build step.
+## My services
 
-The Discord status on the homepage is live. When you open the page, [index.js](index.js) sends the last known status over Socket.IO. [presence.js](public/presence.js) then listens for changes. If I set a custom status for an hour, the server clears it when the hour is up, even if Discord never sends another update.
+- **[Minecraft hosting](https://www.robfin.no/hosting)** — I host Minecraft servers on my own hardware in Norway. You manage your server and I look after the hardware. You can compare plans and monthly prices on the site.
+- **[3D printing](https://www.robfin.no/3dprint)** — Send me a model, a link or a sketch. I’ll tell you whether I can print it and what it would cost. I ship within Norway through FINN.
 
-## Run it locally
+## Get in touch
 
-With Node.js and npm installed, run these commands from the repository root.
+Have a question about a project, need a server for your friends or want a part printed? Email me at [kontakt@robfin.no](mailto:kontakt@robfin.no) or [join me on Discord](https://discord.gg/7XVMssR9Be).
 
-```sh
-npm install
-npm start
-```
+## How I built the site
 
-Open [localhost:3000](http://localhost:3000). You can work on all four pages without a Discord bot. The server reports the status as `unknown` until you configure one.
-
-| Live page | Source |
-| --- | --- |
-| [Projects and experience](https://www.robfin.no/) | [public/index.html](public/index.html) |
-| [Game hosting](https://www.robfin.no/hosting) | [public/hosting.html](public/hosting.html) |
-| [3D printing](https://www.robfin.no/3dprint) | [public/3dprint.html](public/3dprint.html) |
-| [Desk and server hardware](https://www.robfin.no/setup) | [public/setup.html](public/setup.html) |
-
-For changes across pages, start with [shared.css](public/shared.css) and [ui.js](public/ui.js). Run `npm test` to run the repository’s tests.
-
-### Optional integrations
-
-To show your own Discord status, enable the **Presence** and **Server Members** intents for your bot and add it to a server you’re in. Set `DISCORD_TOKEN` and `DISCORD_USER_ID` in a private `.env` file at the repository root, then restart the server. Anyone who can access the site can see your status and custom message.
-
-The contact webhook forwards signed Resend events to a private notification service. That service runs separately and isn’t included here.
+I built the pages with HTML, CSS and JavaScript and serve them with Node.js and Express. Discord.js and Socket.IO keep my Discord status up to date on the homepage. The site is available in English, Norwegian and Swedish.
