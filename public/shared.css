@@ -147,10 +147,7 @@ dialog[open]::backdrop{animation:dim .26s ease}
 .bench[data-show="1"] .showcase{background:var(--peach)}
 .bench[data-show="2"] .showcase{background:var(--green)}
 .bench[data-show="3"] .showcase{background:var(--purple)}
-@media(prefers-reduced-motion:no-preference){
- .wallet-coin{animation:coin-bob 3s ease-in-out infinite}
- @keyframes coin-bob{50%{transform:translateY(-9px)}}
-}
+
 .showcase svg{position:absolute;width:85%;height:82%;opacity:0;transform:translateY(-20%) scale(.9) rotate(-6deg);transition:opacity .18s,transform .46s var(--ease)}
 .showcase svg.current{opacity:1;transform:none;transition:opacity .27s .07s,transform .58s var(--ease)}
 .showcase .current~svg{transform:translateY(20%) scale(.9) rotate(6deg)}
@@ -230,11 +227,11 @@ dialog[open]::backdrop{animation:dim .26s ease}
 .credential:is(:hover,:focus-visible) span{transform:translate(2px,-2px)}
 @media(max-width:960px){.credentials{grid-template-columns:1fr;gap:9px}.credential{padding:14px 20px}.credential span{align-self:center}.credential h3{font-size:18px}}
 
-.budget{width:228px;padding:22px;background:#fafcff;color:#283961;border-radius:20px;box-shadow:0 9px #93afd2,0 20px 30px #34456d24;transform:rotate(-8deg);text-align:left}
-.budget strong{font-size:24px;letter-spacing:-1.3px}.budget small,.budget b{display:block}.budget small{margin-top:14px;color:#546689}.budget b{font-size:28px;line-height:1.25}
-.budget div{margin-top:14px;height:10px;border-radius:12px;background:linear-gradient(90deg,#6786c1 55%,#fff 55% 57%,#e9b164 57% 71%,#fff 71% 73%,#83b69f 73%);transform-origin:left}
-.expanded .budget div{animation:fillBudget .52s var(--ease)}
-@keyframes fillBudget{from{transform:scaleX(.4)}}
+.budget{width:272px;height:146px;padding:14px 20px;background:#124839 url(/assets/penge-fjord.png) center/cover;color:white;border-radius:20px;box-shadow:0 9px #93afd2,0 20px 30px #34456d24;transform:rotate(-8deg);text-align:left}
+.budget strong{font-size:24px;letter-spacing:-1.3px}.budget small,.budget b{display:block}.budget small{margin-top:12px;color:inherit}.budget b{font-size:28px;line-height:1.25}
+
+
+
 
 .marker{overflow:hidden;z-index:1}
 .marker span{position:absolute;top:0;bottom:0;color:white;display:grid;place-items:center;white-space:nowrap;transform:translateX(var(--offset))}

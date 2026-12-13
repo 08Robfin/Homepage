@@ -20,7 +20,7 @@
 <section class="section" id="projects"><div class="heading reveal"><div><h2>Projects on GitHub.</h2><p>Windows tools, bus times and budgeting.</p></div><a href="https://github.com/08Robfin?tab=repositories" target="_blank" rel="noopener noreferrer" class="repos"><svg width="19" height="19" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.4 7.4 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>All repositories <span aria-hidden="true" class="rounded-arrow"></span></a></div><div class="projects">
 <a href="https://github.com/08Robfin/ChatMixOverlay" target="_blank" rel="noopener" class="card project reveal" data-project="chatmix"><div class="visual purple"><span class="floating-label">Windows · C#</span><div class="product mixbox"><header><span>Game</span><span>Chat</span></header><div class="balance"></div></div></div><div class="project-info"><div><h3>ChatMix Overlay</h3><p>Your headset balance, at a glance.</p></div><span class="rounded-arrow circle arrow" aria-hidden="true"></span></div></a>
 <a href="https://github.com/08Robfin/BussNaar" target="_blank" rel="noopener" class="card project reveal" data-project="bus"><div class="visual green"><div class="product busbox"><header><span>BussNår?</span><span>Preview</span></header><div class="minutes"><strong>4</strong><span>minutes to go</span></div><div class="busrow"><span>Next departure</span><span>12 min</span></div><div class="busrow"><span>After that</span><span>24 min</span></div></div><span class="badge">Right there in your taskbar.</span></div><div class="project-info"><div><h3>BussNaar</h3><p>Less checking. More catching the bus.</p></div><span class="rounded-arrow circle arrow" aria-hidden="true"></span></div></a>
-<a href="https://github.com/08Robfin/penge" target="_blank" rel="noopener" class="card project reveal" data-project="penge"><div class="visual blue"><div class="product budget" aria-hidden="true"><strong>penge.</strong><small>Left to spend</small><b>4 850 kr</b><div></div></div></div><div class="project-info"><div><h3>Penge</h3><p>See what’s left after bills.</p></div><span class="rounded-arrow circle arrow" aria-hidden="true"></span></div></a>
+<a href="https://github.com/08Robfin/penge" target="_blank" rel="noopener" class="card project reveal" data-project="penge"><div class="visual blue"><div class="product budget" aria-hidden="true"><strong>penge.</strong><small>Left to spend</small><b>4 850 kr</b></div></div><div class="project-info"><div><h3>Penge</h3><p>See what’s left after bills.</p></div><span class="rounded-arrow circle arrow" aria-hidden="true"></span></div></a>
 <a href="https://github.com/08Robfin/VirtualShare" target="_blank" rel="noopener" class="card project reveal" data-project="virtualshare"><div class="visual peach"><svg class="product share-studio" viewBox="0 0 260 172" aria-hidden="true">
 <defs><clipPath id="vs-frame"><rect x="11" y="11" width="238" height="140" rx="14"/></clipPath></defs>
 <rect y="10" width="260" height="162" rx="23" fill="#c9ac9f"/>
@@ -115,7 +115,19 @@ const pictures=[
  <rect x="10" y="59" width="100" height="7" rx="3.5" fill="#ffb58e"/>`
 ];
 pictures.push('<g transform="rotate(-12 60 60)"><rect x="9" y="31" width="94" height="71" rx="15" fill="#34456d"/><rect x="18" y="19" width="81" height="50" rx="7" fill="#80b79d"/><circle cx="59" cy="41" r="15" fill="#c7ead3"/><rect x="8" y="42" width="99" height="65" rx="14" fill="#627fb9"/><rect x="70" y="61" width="44" height="28" rx="11" fill="#34456d"/><circle cx="84" cy="75" r="5" fill="#f7d78d"/></g><circle cx="91" cy="22" r="17" fill="#d99632"/><circle cx="91" cy="19" r="16" fill="#ffdc88"/><text x="91" y="25" text-anchor="middle" font-size="16" font-weight="bold" fill="#a76424">kr</text>');
-function illustration(i){return '<svg viewBox="0 0 120 120" aria-hidden="true">'+pictures[i]+'</svg>'}
+const pengeLogo=`<g transform="rotate(10 60 60)">
+    <rect x="12" y="29" width="94" height="76" rx="17" fill="#174d40"/>
+    <g transform="rotate(-23 57 39)">
+      <rect x="22" y="16" width="70" height="43" rx="7" fill="#86ce96"/>
+      <rect x="29" y="23" width="56" height="29" rx="4" fill="#e0f6cf"/>
+      <circle cx="57" cy="37" r="10" fill="#62b884"/>
+    </g>
+    <rect x="12" y="38" width="94" height="60" rx="15" fill="#3ab384"/>
+    <path d="M28 50h39" stroke="#a9efd0" stroke-width="6" stroke-linecap="round"/>
+    <path d="M83 55h21a6 6 0 0 1 6 6v15a6 6 0 0 1-6 6H83a13.5 13.5 0 0 1 0-27Z" fill="#174d40"/>
+    <circle cx="84" cy="68.5" r="6" fill="#ffcf68"/>
+  </g>`;
+function illustration(i){return '<svg viewBox="0 0 120 120" aria-hidden="true">'+(i===5?pengeLogo:pictures[i])+'</svg>'}
 document.querySelectorAll('.project .visual').forEach((v,i)=>v.querySelector('.scene')||v.insertAdjacentHTML('beforeend','<span class="scene">'+illustration(i===2?5:i)+'</span>'));
 const codeTile=pictures.push(`
  <rect x="12" y="24" width="96" height="80" rx="23" fill="#303650"/>
@@ -240,20 +252,7 @@ const bench=document.querySelector('.bench');
 const showcase=bench.querySelector('.showcase');
 const services=[...bench.querySelectorAll('.service')];
 const template=document.createElement('template');
-const wallet=`<svg viewBox="0 0 320 260">
- <rect x="59" y="65" width="202" height="151" rx="25" fill="#245442"/>
- <g transform="rotate(-11 150 94)">
-  <rect x="78" y="46" width="150" height="100" rx="12" fill="#94d6b4"/>
-  <rect x="88" y="56" width="130" height="80" rx="7" fill="none" stroke="#509877" stroke-width="4"/>
-  <circle cx="153" cy="95" r="26" fill="#509877"/>
- </g>
- <rect x="59" y="95" width="202" height="115" rx="22" fill="#408565"/>
- <text x="80" y="164" fill="#fffaf0" font-size="34" font-weight="700" letter-spacing="-2">penge.</text>
- <rect x="214" y="133" width="54" height="39" rx="13" fill="#245442"/>
- <circle cx="233" cy="152" r="7" fill="#ffcf73"/>
- <g class="wallet-coin"><circle cx="236" cy="63" r="33" fill="#d99544"/><circle cx="236" cy="59" r="33" fill="#ffd477"/>
- <text x="236" y="67" text-anchor="middle" font-size="24" font-weight="700" fill="#945320">kr</text></g>
-</svg>`;
+const wallet=`<svg viewBox="0 0 320 260"><g transform="translate(50 20) scale(1.83)">${pengeLogo}</g></svg>`;
 const drawings=[...artwork,wallet].map(markup=>{
  template.innerHTML=markup;
  const drawing=template.content.firstElementChild;
@@ -312,6 +311,7 @@ const copy=[
 ['Say hello.','Si hei.','Säg hej.'],['About a project, a shared interest, or just something worth talking about.','Om et prosjekt, en felles interesse eller noe du har på hjertet.','Om ett projekt, ett gemensamt intresse eller något du vill prata om.'],['Personal homepage & portfolio.','Personlig hjemmeside og portefølje.','Personlig hemsida och portfolio.']
 ];
 copy.push(['Plan your paycheck and see what’s left after bills.','Planlegg lønna og se hva du har igjen etter regningene.','Planera lönen och se vad du har kvar efter räkningarna.']);
+copy.push(['Left to spend','Til overs','Kvar att spendera']);
 const translated=[],walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
 while(walker.nextNode()){
  const node=walker.currentNode,original=node.data,key=original.trim();
