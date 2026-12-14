@@ -129,5 +129,16 @@
      {opacity:1,transform:'none'}
    ],{duration:460,delay:65,fill:'backwards',easing:'cubic-bezier(.2,.7,.3,1)'});
  }
- if(window.io) io().on('update',update).on('disconnect',()=>update({}));
+ if(window.io){
+   let stale;
+   function waitForReconnect(){
+     stale ??= setTimeout(()=>{stale=null;update({})},60000);
+   }
+   io().on('update',data=>{
+     if(data.state==='unknown' && last)return waitForReconnect();
+     clearTimeout(stale);
+     stale=null;
+     update(data);
+   }).on('disconnect',waitForReconnect);
+ }
 })();
