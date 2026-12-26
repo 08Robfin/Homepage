@@ -8,6 +8,22 @@
 .bench.show-all .showcase svg.current:nth-child(3){left:37%;transform:none}
 .bench.show-all .showcase svg.current:nth-child(4){left:57%;transform:rotate(5deg)}
 .bench.show-all .showcase svg.current:nth-child(5){left:77%;top:10%}
+@media(prefers-reduced-motion:no-preference){
+ .bench .showcase .current .drop-papers>g>path{
+  transform-box:fill-box;
+  transform-origin:50% 85%;
+  animation:drop-sheet 5.4s cubic-bezier(.42,0,.42,1) infinite;
+ }
+ .drop-papers>g:first-child{--lift:-7px;--angle:-3deg;--drift:-1px}
+ .drop-papers>g:nth-child(2){--lift:-9px;--angle:2deg;--drift:1px}
+ .drop-papers>g:last-child{--lift:-4px;--angle:-1deg;--drift:0px}
+ .bench .showcase .current .drop-papers>g:nth-child(2)>path{animation-delay:.2s}
+ .bench .showcase .current .drop-papers>g:last-child>path{animation-delay:.43s}
+ @keyframes drop-sheet{
+  0%,90%,100%{transform:translate(0,0) rotate(0)}
+  44%{transform:translate(var(--drift),var(--lift)) rotate(var(--angle))}
+ }
+}
 </style></head><body><div class="wrap">
 <header class="top"><a class="wordmark" href="#home">robfin.</a>
 <div class="language">
@@ -278,7 +294,7 @@ const wallet=`<svg viewBox="0 0 320 260"><g transform="translate(50 20) scale(1.
 const finCloudDrop=`<svg viewBox="0 0 320 260"><g transform="translate(50 20) scale(1.83)">
 <g transform="rotate(10 60 60)">
 <path fill="#27558d" d="M10 32Q10 18 24 18H43Q49 18 53 23L60 31H95Q110 31 110 46V87Q110 103 94 103H26Q10 103 10 87Z"/>
-<clipPath id="fc06papers"><path d="M11 8H109V44Q100 47 99 59H21Q20 47 11 44Z"/></clipPath><g clip-path="url(#fc06papers)"><g transform="translate(19 32) rotate(-4.899)"><path fill="#8bbce8" d="M0 40V2Q0 0 2 0H68.25667228100119q2 0 2 2V40Z"/></g><g transform="translate(31 25) rotate(7.651)"><path fill="#bedef9" d="M0 40V2Q0 0 2 0H65.60177512462229q2 0 2 2V40Z"/></g><g transform="translate(21 38) rotate(-1.569)"><path fill="#f7fbff" d="M0 40V2Q0 0 2 0H71.02739212103907q2 0 2 2V40Z"/></g></g>
+<clipPath id="fc06papers"><path d="M11 8H109V44Q100 47 99 59H21Q20 47 11 44Z"/></clipPath><g class="drop-papers" clip-path="url(#fc06papers)"><g transform="translate(19 32) rotate(-4.899)"><path fill="#8bbce8" d="M0 40V2Q0 0 2 0H68.25667228100119q2 0 2 2V40Z"/></g><g transform="translate(31 25) rotate(7.651)"><path fill="#bedef9" d="M0 40V2Q0 0 2 0H65.60177512462229q2 0 2 2V40Z"/></g><g transform="translate(21 38) rotate(-1.569)"><path fill="#f7fbff" d="M0 40V2Q0 0 2 0H71.02739212103907q2 0 2 2V40Z"/></g></g>
 <rect x="10" y="44" width="100" height="52" rx="14" fill="#579eef"/>
 <path fill="#fff" d="M46 85a11 11 0 0 1-1-22 16 16 0 0 1 31 3 9.5 9.5 0 0 1-1 19Z"/></g>
 </g></svg>`;
