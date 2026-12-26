@@ -1,6 +1,14 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>robfin.</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20transform%3D%22rotate(-8%2016%2016)%22%3E%3Crect%20x%3D%222%22%20y%3D%223%22%20width%3D%2228%22%20height%3D%2228%22%20rx%3D%228%22%20fill%3D%22%23bfb5d9%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%221%22%20width%3D%2228%22%20height%3D%2228%22%20rx%3D%228%22%20fill%3D%22%23f5f2ff%22%2F%3E%3Cpath%20fill%3D%22%23292836%22%20d%3D%22M9%2022V10h4v2q1-2.5%205-2.3v4Q13%2013%2013%2017v5Z%22%2F%3E%3Ccircle%20cx%3D%2220.5%22%20cy%3D%2220%22%20r%3D%222.3%22%20fill%3D%22%23292836%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <script>if(location.hostname==="127.0.0.1"&&["4173","4189"].includes(location.port)) location.replace("http://127.0.0.1:5173/"+location.hash)</script>
-<link rel="stylesheet" href="shared.css"></head><body><div class="wrap">
+<link rel="stylesheet" href="shared.css"><style>
+.bench[data-show="4"] .showcase{background:#dceeff}
+.bench.show-all .showcase svg.current:nth-child(n){width:26%;height:88%;top:2%}
+.bench.show-all .showcase svg.current:nth-child(1){left:-3%;top:10%}
+.bench.show-all .showcase svg.current:nth-child(2){left:17%;transform:rotate(-5deg)}
+.bench.show-all .showcase svg.current:nth-child(3){left:37%;transform:none}
+.bench.show-all .showcase svg.current:nth-child(4){left:57%;transform:rotate(5deg)}
+.bench.show-all .showcase svg.current:nth-child(5){left:77%;top:10%}
+</style></head><body><div class="wrap">
 <header class="top"><a class="wordmark" href="#home">robfin.</a>
 <div class="language">
 <button type="button" id="choose" aria-label="Language" aria-expanded="false" aria-controls="languages"><i class="flag en"></i><strong>EN</strong><span aria-hidden="true"></span></button>
@@ -69,6 +77,7 @@
 <a href="/3dprint" class="service" data-item="1"><div><h3>3D printing</h3><p>Turn a digital model into a physical part.</p></div><span aria-hidden="true" class="rounded-arrow"></span></a>
 <a href="/setup" class="service" data-item="2"><div><h3>My setup</h3><p>The hardware behind my servers and desk.</p></div><span aria-hidden="true" class="rounded-arrow"></span></a>
 <a href="https://penge.robfin.no/" class="service" data-item="3"><div><h3>Penge.</h3><p>Plan your paycheck and see what’s left after bills.</p></div><span aria-hidden="true" class="rounded-arrow"></span></a>
+<a href="https://drop.robfin.no/" class="service" data-item="4"><div><h3>FinCloud Drop</h3><p>Share a file up to 50 GB. The link lasts 30 minutes.</p></div><span aria-hidden="true" class="rounded-arrow"></span></a>
 </div>
 <div class="showcase" aria-hidden="true"></div>
 </div></section>
@@ -266,7 +275,14 @@ const showcase=bench.querySelector('.showcase');
 const services=[...bench.querySelectorAll('.service')];
 const template=document.createElement('template');
 const wallet=`<svg viewBox="0 0 320 260"><g transform="translate(50 20) scale(1.83)">${pengeLogo}</g></svg>`;
-const drawings=[...artwork,wallet].map(markup=>{
+const finCloudDrop=`<svg viewBox="0 0 320 260"><g transform="translate(50 20) scale(1.83)">
+<g transform="rotate(10 60 60)">
+<path fill="#27558d" d="M10 32Q10 18 24 18H43Q49 18 53 23L60 31H95Q110 31 110 46V87Q110 103 94 103H26Q10 103 10 87Z"/>
+<clipPath id="fc06papers"><path d="M11 8H109V44Q100 47 99 59H21Q20 47 11 44Z"/></clipPath><g clip-path="url(#fc06papers)"><g transform="translate(19 32) rotate(-4.899)"><path fill="#8bbce8" d="M0 40V2Q0 0 2 0H68.25667228100119q2 0 2 2V40Z"/></g><g transform="translate(31 25) rotate(7.651)"><path fill="#bedef9" d="M0 40V2Q0 0 2 0H65.60177512462229q2 0 2 2V40Z"/></g><g transform="translate(21 38) rotate(-1.569)"><path fill="#f7fbff" d="M0 40V2Q0 0 2 0H71.02739212103907q2 0 2 2V40Z"/></g></g>
+<rect x="10" y="44" width="100" height="52" rx="14" fill="#579eef"/>
+<path fill="#fff" d="M46 85a11 11 0 0 1-1-22 16 16 0 0 1 31 3 9.5 9.5 0 0 1-1 19Z"/></g>
+</g></svg>`;
+const drawings=[...artwork,wallet,finCloudDrop].map(markup=>{
  template.innerHTML=markup;
  const drawing=template.content.firstElementChild;
  drawing.classList.add('current');
@@ -325,6 +341,7 @@ const copy=[
 ];
 copy.push(['Plan your paycheck and see what’s left after bills.','Planlegg lønna og se hva du har igjen etter regningene.','Planera lönen och se vad du har kvar efter räkningarna.']);
 copy.push(['Left to spend','Til overs','Kvar att spendera']);
+copy.push(['Share a file up to 50 GB. The link lasts 30 minutes.','Del en fil på opptil 50 GB. Lenken varer i 30 minutter.','Dela en fil på upp till 50 GB. Länken gäller i 30 minuter.']);
 const translated=[],walker=document.createTreeWalker(document.querySelector('.wrap'),NodeFilter.SHOW_TEXT);
 while(walker.nextNode()){
  const node=walker.currentNode,original=node.data,key=original.trim();
